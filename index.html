@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sana Aşığım ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #100008;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: #ff4d79;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+canvas {
+    width: 95vw;
+    max-width: 650px;
+    height: auto;
+    animation: kalp 1.1s infinite;
+    filter: drop-shadow(0 0 25px #ff1744);
+}
+
+p {
+    margin-top: 20px;
+    color: #ffb6c8;
+    font-size: 20px;
+    text-align: center;
+}
+
+@keyframes kalp {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.04); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.07); }
+    60% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Her dilde, her evrende seni seviyorum ❤️</h1>
+
+<canvas id="heart" width="650" height="580"></canvas>
+
+<p>Sen benim en güzel tesadüfümsün. ❤️</p>
+
+<script>
+const canvas = document.getElementById("heart");
+const ctx = canvas.getContext("2d");
+
+const phrases = [
+"Seni seviyorum ❤️",
+"I love you",
+"Je t'aime",
+"Te amo",
+"Ti amo",
+"Ich liebe dich",
+"Я тебя люблю",
+"愛してる",
+"사랑해",
+"我爱你",
+"Eu te amo",
+"أحبك",
+"Ik hou van jou",
+"Jeg elsker deg",
+"Jag älskar dig",
+"Szeretlek",
+" seni seviyorum ",
+"Main tumse pyar karta hoon",
+"Ya tebya lyublyu",
+"אני אוהב אותך",
+"Σ' αγαπώ",
+"Te iubesc",
+"Mi amas vin",
+"Volim te",
+"Ngiyakuthanda",
+"Mahalo nui iā ʻoe",
+"愛しています",
+"मैं तुमसे प्यार करता हूँ",
+"Wo ai ni",
+"Love you forever ❤️"
+];
+
+function heart(x, y) {
+    return Math.pow(x*x + y*y - 1, 3)
+        - x*x*y*y*y <= 0;
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.save();
+    ctx.translate(325, 285);
+    ctx.scale(230, -230);
+
+    let index = 0;
+
+    for (let y = -1.3; y <= 1.3; y += 0.075) {
+        for (let x = -1.3; x <= 1.3; x += 0.075) {
+            if (heart(x, y)) {
+                ctx.save();
+                ctx.scale(1, -1);
+
+                ctx.font = "0.045px Arial";
+                ctx.fillStyle =
+                    ["#ff1744", "#ff5277", "#ff7998",
+                     "#ffb3c6"][index % 4];
+
+                ctx.fillText(
+                    phrases[index % phrases.length],
+                    x,
+                    -y
+                );
+
+                ctx.restore();
+                index++;
+            }
+        }
+    }
+
+    ctx.restore();
+}
+
+draw();
+</script>
+
+</body>
+</html>
